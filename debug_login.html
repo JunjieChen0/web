@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>调试登录</title>
+</head>
+<body>
+    <h1>调试教师登录问题</h1>
+    <div>
+        <label>用户名: <input type="text" id="username" value="仇丹青"></label><br><br>
+        <label>密码: <input type="password" id="password" value="0000"></label><br><br>
+        <button onclick="debugLogin()">调试登录</button>
+        <button onclick="fixLocalStorage()" style="background-color: red; color: white; margin-left: 10px;">修复localStorage</button>
+    </div>
+    <div id="result" style="margin-top: 20px; padding: 10px; border: 1px solid #ccc;"></div>
+
+    <script>
+        function debugLogin() {
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const resultDiv = document.getElementById('result');
+            
+            let debug = "调试信息：<br>";
+            debug += `输入用户名: "${username}"<br>`;
+            debug += `输入密码: "${password}"<br><br>`;
+            
+            const loginAccounts = {
+                "钱新仪": "0623",
+                "江承凌": "0328",
+                "孙旺": "1026",
+                "王瀚优": "0717",
+                "肖佑予": "0714",
+                "詹新瑞": "0320",
+                "陈剑飞": "1116",
+                "张歌舒": "0403",
+                "汪航宇": "1107",
+                "马鑫": "0620",
+                "殷煦旸": "0916",
+                "周锦鸿": "0331",
+                "钱希源": "0505",
+                "周轩": "1106",
+                "钱鑫宇": "0115",
+                "缪言": "0103",
+                "李徐政浩": "0119",
+                "刘俊哲": "1126",
+                "鸦瑞琪": "1212",
+                "潘思语": "1009",
+                "王旭": "0322",
+                "丁乐": "0617",
+                "方嘉怡": "0119",
+                "陈俊杰": "1026",
+                "曾语轩": "0916",
+                "周璐": "0925",
+                "华倘武": "0215",
+                "李欣阳": "0727",
+                "周姝": "0820",
+                "吕林瀚": "0713",
+                "王博": "1210",
+                "张驰": "0316",
+                "杨乐妍": "1114",
+                "傅致远": "1206",
+                "陈高宇": "1020",
+                "王添奕": "0227",
+                "李佳媛": "0902",
+                "潘垒": "1008",
+                "卞梓瑜": "0806",
+                "常为钰": "0902",
+                "吴书中": "0303",
+                "陆宇翔": "0922",
+                "孙子豪": "0609",
+                "俞玥": "0215",
+                "李峰":"0000",
+                "仇丹青": "0000",
+                "孔艳": "0000",
+                "汪厚军": "0000",
+                "蒋闯闯": "0000",
+                "熊国兴": "0000",
+                "毛爱华": "0000",
+                "杨娟": "0000",
+                "邱勇": "0000",
+                "王甫": "0000"
+            };
+            
+            debug += `账户中的密码: "${loginAccounts[username]}"<br>`;
+            debug += `账户是否存在: ${loginAccounts[username] ? '是' : '否'}<br>`;
+            debug += `密码是否匹配: ${loginAccounts[username] === password ? '是' : '否'}<br><br>`;
+            
+            // 获取localStorage中的账户信息
+            const storedAccounts = JSON.parse(localStorage.getItem('loginAccounts'));
+            debug += `localStorage中的账户信息: ${storedAccounts ? '存在' : '不存在'}<br>`;
+            if (storedAccounts) {
+                debug += `localStorage中的密码: "${storedAccounts[username]}"<br>`;
+                debug += `localStorage密码匹配: ${storedAccounts[username] === password ? '是' : '否'}<br>`;
+            }
+            
+            // 模拟登录验证
+            const accounts = storedAccounts || loginAccounts;
+            if (accounts[username] && accounts[username] === password) {
+                debug += "<br><strong style='color: green;'>登录应该成功！</strong><br>";
+                
+                // 实际执行登录
+                sessionStorage.setItem('loggedIn', 'true');
+                sessionStorage.setItem('currentUser', username);
+                debug += "已设置sessionStorage<br>";
+                debug += `<a href='index.html'>点击跳转到主页</a>`;
+            } else {
+                debug += "<br><strong style='color: red;'>登录失败</strong><br>";
+            }
+            
+            resultDiv.innerHTML = debug;
+        }
+        
+        function fixLocalStorage() {
+            const completeAccounts = {
+                "钱新仪": "0623",
+                "江承凌": "0328",
+                "孙旺": "1026",
+                "王翰优": "0717",
+                "肖佑予": "0714",
+                "詹新瑞": "0320",
+                "陈剑飞": "1116",
+                "张歌舒": "0403",
+                "汪航宇": "1107",
+                "马鑫": "0620",
+                "殷煦旸": "0916",
+                "周锦鸿": "0331",
+                "钱希源": "0505",
+                "周轩": "1106",
+                "钱鑫宇": "0115",
+                "缪言": "0103",
+                "李徐政浩": "0119",
+                "刘俊哲": "1126",
+                "鸦瑞琦": "1212",
+                "潘思语": "1009",
+                "王旭": "0322",
+                "丁乐": "0617",
+                "方嘉怡": "0119",
+                "陈俊杰": "1026",
+                "曾语轩": "0916",
+                "周璐": "0925",
+                "华倘武": "0215",
+                "李欣阳": "0727",
+                "周姝": "0820",
+                "吕林翰": "0713",
+                "王博": "1210",
+                "张驰": "0316",
+                "杨乐妍": "1114",
+                "傅致远": "1206",
+                "陈高宇": "1020",
+                "王添奕": "0227",
+                "李佳媛": "0902",
+                "潘垒": "1008",
+                "卞梓瑜": "0806",
+                "常为钰": "0902",
+                "吴书中": "0303",
+                "陆宇翔": "0922",
+                "孙子豪": "0609",
+                "俞玄": "0215",
+                "李峰":"0000",
+                "仇丹青": "0000",
+                "孔艳": "0000",
+                "汪厚军": "0000",
+                "蒋闯闯": "0000",
+                "熊国兴": "0000",
+                "毛爱华": "0000",
+                "杨娟": "0000",
+                "邱勇": "0000",
+                "王甫": "0000"
+            };
+            
+            localStorage.setItem('loginAccounts', JSON.stringify(completeAccounts));
+            alert('localStorage已修复！现在可以再次调试登录。');
+        }
+    </script>
+</body>
+</html>

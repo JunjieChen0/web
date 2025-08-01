@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>毕业纪念视频</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: #007cba;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            z-index: 1000;
+        }
+        .back-btn:hover {
+            background: #005a87;
+        }
+        video {
+            width: 100%;
+            height: calc(100vh - 40px);
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+    <button class="back-btn" onclick="goBack()">← 返回</button>
+    <video controls autoplay>
+        <source src="./images/Graduation commemorative video.mp4" type="video/mp4">
+    </video>
+    <script>
+        const video = document.querySelector('video');
+        video.addEventListener('loadedmetadata', () => {
+            if (video.requestFullscreen) {
+                video.requestFullscreen();
+            }
+        });
+
+        // 返回函数，根据用户类型返回不同页面
+        function goBack() {
+            const userType = sessionStorage.getItem('userType');
+            if (userType === 'guest') {
+                window.location.href = './guest_index.html';
+            } else {
+                window.location.href = './index.html';
+            }
+        }
+    </script>
+</body>
+</html>

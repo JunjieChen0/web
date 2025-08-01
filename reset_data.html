@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>重置数据</title>
+    <style>
+        body {
+            font-family: "微软雅黑", Arial, sans-serif;
+            margin: 20px;
+            padding: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #c82333;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>重置系统数据</h1>
+    <p>点击下面的按钮重置系统数据，包括学生信息和教师信息。</p>
+    <button onclick="resetData()">重置数据</button>
+    <div id="result" class="result"></div>
+
+    <script>
+        function resetData() {
+            // 学生和教师数据
+            const students = [
+                // 班主任
+                { className: "班主任", id: "班主任", name: "李峰", gender: "男", phone: "***********", address: "***", highSchool: "***", gradYear: "***", province: "江苏省", city: "仪征市", university: "班主任", degree: "***", major: "班主任", expGradYear: "***", birthday: "***" },
+                { className: "班主任", id: "物理", name: "蒋闯闯", gender: "男", phone: "***********", address: "***", highSchool: "***", gradYear: "***", province: "江苏省", city: "仪征市", university: "班主任", degree: "***", major: "物理老师", expGradYear: "***", birthday: "***" },
+                // 教师
+                { className: "教师", id: "语文", name: "仇丹青", gender: "女", phone: "***********", address: "***", highSchool: "***", gradYear: "***", province: "江苏省", city: "仪征市", university: "教师", degree: "***", major: "语文老师", expGradYear: "***", birthday: "***" },
+                { className: "教师", id: "数学", name: "孔艳", gender: "女", phone: "***********", address: "***", highSchool: "***", gradYear: "***", province: "江苏省", city: "仪征市", university: "教师", degree: "***", major: "数学老师", expGradYear: "***", birthday: "***" },
+                { className: "教师", id: "英语", name: "汪厚军", gender: "男", phone: "***********", address: "***", highSchool: "***", gradYear: "***", province: "江苏省", city: "仪征市", university: "教师", degree: "***", major: "英语老师", expGradYear: "***", birthday: "***" },
+                { className: "教师", id: "化学", name: "熊国兴", gender: "男", phone: "***********", address: "***", highSchool: "***", gradYear: "***", province: "江苏省", city: "仪征市", university: "教师", degree: "***", major: "化学老师", expGradYear: "***", birthday: "***" },
+                { className: "教师", id: "生物", name: "毛爱华", gender: "女", phone: "***********", address: "***", highSchool: "***", gradYear: "***", province: "江苏省", city: "仪征市", university: "教师", degree: "***", major: "生物老师", expGradYear: "***", birthday: "***" },
+                { className: "教师", id: "政治", name: "杨娟", gender: "女", phone: "***********", address: "***", highSchool: "***", gradYear: "***", province: "江苏省", city: "仪征市", university: "教师", degree: "***", major: "政治老师", expGradYear: "***", birthday: "***" },
+                { className: "教师", id: "历史", name: "邱勇", gender: "男", phone: "***********", address: "***", highSchool: "***", gradYear: "***", province: "江苏省", city: "仪征市", university: "教师", degree: "***", major: "历史老师", expGradYear: "***", birthday: "***" },
+                { className: "教师", id: "地理", name: "王甫", gender: "男", phone: "***********", address: "***", highSchool: "***", gradYear: "***", province: "江苏省", city: "仪征市", university: "教师", degree: "***", major: "地理老师", expGradYear: "***", birthday: "***" },
+                // 学生
+                { className: "高三1班", id: 1, name: "钱新仪", gender: "女", phone: "18852531278", address: "真州镇", highSchool: "江苏省仪征中学", gradYear: 2024, province: "北京市", city: "房山区", university: "北京理工大学", degree: "本科", major: "徐特立英才班", expGradYear: 2028, birthday: "6月23日" },
+                { className: "高三1班", id: 2, name: "江承凌", gender: "男", phone: "15951441391", address: "真州镇", highSchool: "江苏省仪征中学", gradYear: 2024, province: "上海市", city: "闵行区", university: "上海交通大学", degree: "本科", major: "电子与计算机工程（中外合作办学）", expGradYear: 2028, birthday: "3月28日" },
+                { className: "高三1班", id: 3, name: "孙旺", gender: "男", phone: "18344728601", address: "真州镇", highSchool: "江苏省仪征中学", gradYear: 2024, province: "江苏省", city: "南京市", university: "南京大学", degree: "本科", major: "社会科学试验班", expGradYear: 2028, birthday: "10月26日" },
+                { className: "高三1班", id: 4, name: "王瀚优", gender: "男", phone: "13151131288", address: "真州镇浦东社区", highSchool: "江苏省仪征中学", gradYear: 2024, province: "江苏省", city: "南京市", university: "东南大学", degree: "本科", major: "计算机类", expGradYear: 2028, birthday: "7月17日" },
+                { className: "高三1班", id: 5, name: "肖佑予", gender: "男", phone: "18752536066", address: "真州镇梓潼社区", highSchool: "江苏省仪征中学", gradYear: 2024, province: "江苏省", city: "南京市", university: "东南大学", degree: "本科", major: "吴健雄学院", expGradYear: 2028, birthday: "7月14日" },
+                { className: "高三1班", id: 6, name: "詹新瑞", gender: "男", phone: "19962627320", address: "真州镇", highSchool: "江苏省仪征中学", gradYear: 2024, province: "湖南省", city: "长沙市", university: "国防科技大学", degree: "本科", major: "机械", expGradYear: 2028, birthday: "3月20日" },
+                { className: "高三1班", id: 7, name: "陈剑飞", gender: "男", phone: "18118206571", address: "真州镇", highSchool: "江苏省仪征中学", gradYear: 2024, province: "北京市", city: "北京市", university: "中国人民公安大学", degree: "本科", major: "数据警务技术", expGradYear: 2028, birthday: "11月16日" },
+                { className: "高三1班", id: 8, name: "张歌舒", gender: "女", phone: "18805256889", address: "真州镇", highSchool: "江苏省仪征中学", gradYear: 2024, province: "湖北省", city: "武汉市", university: "华中科技大学", degree: "本科", major: "电子信息", expGradYear: 2028, birthday: "4月3日" },
+                { className: "高三1班", id: 9, name: "汪航宇", gender: "男", phone: "15951440983", address: "真州镇大市社区", highSchool: "江苏省仪征中学", gradYear: 2024, province: "黑龙江省", city: "哈尔滨市", university: "哈尔滨工业大学", degree: "本科", major: "未来技术学院", expGradYear: 2028, birthday: "11月7日" },
+                { className: "高三1班", id: 10, name: "马鑫", gender: "男", phone: "18112407551", address: "真州镇", highSchool: "江苏省仪征中学", gradYear: 2024, province: "黑龙江", city: "哈尔滨", university: "哈尔滨工程大学", degree: "本科", major: "核工程与核技术", expGradYear: 2028, birthday: "6月20日" },
+                { className: "高三1班", id: 11, name: "殷煦旸", gender: "男", phone: "15252772805", address: "真州镇", highSchool: "江苏省仪征中学", gradYear: 2024, province: "黑龙江省", city: "哈尔滨市", university: "哈尔滨工业大学", degree: "本科", major: "未来技术学院", expGradYear: 2028, birthday: "9月16日" },
+                { className: "高三1班", id: 13, name: "周锦鸿", gender: "男", phone: "15852892024", address: "真州镇", highSchool: "江苏省仪征中学", gradYear: 2024, province: "吉林", city: "长春", university: "吉林大学", degree: "本科", major: "仿生科学与工程", expGradYear: 2028, birthday: "3月31日" },
+                { className: "高三1班", id: 14, name: "钱希源", gender: "女", phone: "18260655266", address: "新集镇庙山村", highSchool: "江苏省仪征中学", gradYear: 2024, province: "江苏省", city: "南京市", university: "南京大学", degree: "本科", major: "大气科学", expGradYear: 2028, birthday: "5月5日" },
+                { className: "高三1班", id: 15, name: "周轩", gender: "男", phone: "15152799880", address: "真州镇梓潼社区", highSchool: "江苏省仪征中学", gradYear: 2024, province: "安徽省", city: "合肥市", university: "中国科学技术大学", degree: "本科", major: "信息科学技术英才班", expGradYear: 2028, birthday: "11月6日" },
+                { className: "高三1班", id: 16, name: "钱鑫宇", gender: "男", phone: "18852790311", address: "真州镇梓潼社区", highSchool: "江苏省仪征中学", gradYear: 2024, province: "江苏省", city: "徐州市", university: "徐州医科大学", degree: "本科", major: "麻醉学", expGradYear: 2029, birthday: "1月15日" },
+                { className: "高三1班", id: 17, name: "缪言", gender: "女", phone: "18952523787", address: "真州镇沿河社区", highSchool: "江苏省仪征中学", gradYear: 2024, province: "江苏省", city: "南京市", university: "南京大学", degree: "本科", major: "技术科学试验班", expGradYear: 2028, birthday: "1月3日" },
+                { className: "高三1班", id: 18, name: "李徐政浩", gender: "男", phone: "19962556118", address: "大仪镇路南村", highSchool: "江苏省仪征中学", gradYear: 2024, province: "陕西省", city: "西安市", university: "西北工业大学", degree: "本科", major: "计算机科学与技术", expGradYear: 2028, birthday: "1月19日" },
+                { className: "高三1班", id: 19, name: "刘俊哲", gender: "男", phone: "15050798967", address: "真州镇红叶社区", highSchool: "江苏省仪征中学", gradYear: 2024, province: "江苏省", city: "南京市", university: "南京大学", degree: "本科", major: "金融工程", expGradYear: 2028, birthday: "11月26日" },
+                { className: "高三1班", id: 20, name: "鸦瑞琪", gender: "男", phone: "18451707158", address: "真州镇阳光社区", highSchool: "江苏省仪征中学", gradYear: 2024, province: "江苏省", city: "南京市", university: "南京大学", degree: "本科", major: "技术科学试验班", expGradYear: 2028, birthday: "12月12日" },
+                { className: "高三1班", id: 21, name: "潘思语", gender: "女", phone: "15951446390", address: "真州镇", highSchool: "江苏省仪征中学", gradYear: 2025, province: "未来可期", city: "未来可期", university: "未来可期", degree: "本科", major: "未来可期", expGradYear: 2029, birthday: "10月9日" },
+                { className: "高三1班", id: 22, name: "王旭", gender: "男", phone: "18852530567", address: "真州镇浦东社区", highSchool: "江苏省仪征中学", gradYear: 2024, province: "陕西省", city: "西安市", university: "西北工业大学", degree: "本科", major: "电子信息类", expGradYear: 2028, birthday: "3月22日" },
+                { className: "高三1班", id: 23, name: "丁乐", gender: "男", phone: "18036279907", address: "真州镇", highSchool: "江苏省仪征中学", gradYear: 2024, province: "北京", city: "海淀区", university: "中国农业大学", degree: "本科", major: "生物科学类", expGradYear: 2028, birthday: "6月17日" },
+                { className: "高三1班", id: 24, name: "方嘉怡", gender: "女", phone: "17761999037", address: "真州镇", highSchool: "江苏省仪征中学", gradYear: 2014, province: "湖北省", city: "武汉市", university: "武汉理工大学", degree: "本科", major: "自动化类", expGradYear: 2028, birthday: "1月19日" },
+                { className: "高三1班", id: 25, name: "陈俊杰", gender: "男", phone: "19850569891", address: "真州镇鼓楼社区", highSchool: "江苏省仪征中学", gradYear: 2024, province: "江苏省", city: "南京市", university: "南京理工大学", degree: "本科", major: "计算机类", expGradYear: 2028, birthday: "10月26日" },
+                { className: "高三1班", id: 26, name: "曾语轩", gender: "男", phone: "15152797856", address: "真州镇", highSchool: "江苏省仪征中学", gradYear: 2024, province: "江苏省", city: "南京市", university: "南京大学", degree: "本科", major: "环境科学与工程类", expGradYear: 2028, birthday: "9月16日" },
+                { className: "高三1班", id: 27, name: "周璐", gender: "女", phone: "13773363922", address: "真州镇", highSchool: "江苏省仪征中学", gradYear: 2024, province: "江苏省", city: "南京市", university: "南京邮电大学", degree: "本科", major: "电子科学与技术", expGradYear: 2028, birthday: "9月25日" },
+                { className: "高三1班", id: 28, name: "华倘武", gender: "男", phone: "19551699163", address: "真州镇前进路", highSchool: "江苏省仪征中学", gradYear: 2024, province: "北京", city: "海淀区", university: "中国农业大学", degree: "本科", major: "数学与应用数学", expGradYear: 2028, birthday: "2月15日" },
+                { className: "高三1班", id: 30, name: "李欣阳", gender: "男", phone: "19852855663", address: "真州镇", highSchool: "江苏省仪征中学", gradYear: 2024, province: "江苏省", city: "南京", university: "南京师范大学", degree: "本科", major: "数学与应用数学", expGradYear: 2028, birthday: "7月27日" },
+                { className: "高三1班", id: 31, name: "周姝", gender: "女", phone: "19825373338", address: "真州镇", highSchool: "江苏省仪征中学", gradYear: 2024, province: "上海", city: "上海", university: "上海外国语大学", degree: "本科", major: "精算学", expGradYear: 2028, birthday: "8月20日" },
+                { className: "高三1班", id: 32, name: "吕林瀚", gender: "男", phone: "15380348820", address: "真州镇", highSchool: "江苏省仪征中学", gradYear: 2024, province: "江苏省", city: "徐州市", university: "江苏师范大学", degree: "本科", major: "汉语言文学（师范）", expGradYear: 2028, birthday: "7月13日" },
+                { className: "高三1班", id: 33, name: "王博", gender: "男", phone: "15852891355", address: "真州镇", highSchool: "江苏省仪征中学", gradYear: 2024, province: "江苏省", city: "南京市", university: "东南大学", degree: "本科", major: "软件工程", expGradYear: 2029, birthday: "12月10日" },
+                { className: "高三1班", id: 34, name: "张驰", gender: "男", phone: "18136600306", address: "东园南路", highSchool: "江苏省仪征中学", gradYear: 2024, province: "北京", city: "海淀区", university: "北京理工大学", degree: "本科", major: "徐特立英才班", expGradYear: 2028, birthday: "3月16日" },
+                { className: "高三1班", id: 35, name: "杨乐妍", gender: "女", phone: "13852166638", address: "真州镇", highSchool: "江苏省仪征中学", gradYear: 2024, province: "江苏省", city: "南京市", university: "南京师范大学", degree: "本科", major: "生物科学", expGradYear: 2028, birthday: "11月14日" },
+                { className: "高三1班", id: 36, name: "傅致远", gender: "男", phone: "18168668562", address: "真州镇", highSchool: "江苏省仪征中学", gradYear: 2024, province: "湖北省", city: "武汉市", university: "华中科技大学", degree: "本科", major: "人工智能", expGradYear: 2028, birthday: "12月6日" },
+                { className: "高三1班", id: 37, name: "陈高宇", gender: "男", phone: "19050480737", address: "真州镇", highSchool: "江苏省仪征中学", gradYear: 2024, province: "江苏省", city: "南京市", university: "南京中医药大学", degree: "研究生", major: "中医学5+3", expGradYear: 2032, birthday: "10月20日" },
+                { className: "高三1班", id: 38, name: "王添奕", gender: "女", phone: "15050798683", address: "真州镇", highSchool: "江苏省仪征中学", gradYear: 2024, province: "江苏省", city: "苏州市", university: "苏州大学", degree: "本科", major: "金融+计算机", expGradYear: 2028, birthday: "2月27日" },
+                { className: "高三1班", id: 39, name: "李佳媛", gender: "女", phone: "15852891496", address: "真州镇迎江社区", highSchool: "江苏省仪征中学", gradYear: 2024, province: "福建省", city: "厦门市", university: "厦门大学", degree: "本科", major: "会计学", expGradYear: 2028, birthday: "9月2日" },
+                { className: "高三1班", id: 40, name: "潘垒", gender: "男", phone: "15152798171", address: "真州镇天宁社区", highSchool: "江苏省仪征中学", gradYear: 2024, province: "江苏省", city: "南京市", university: "南京大学", degree: "研究生", major: "临床医学5+3", expGradYear: 2032, birthday: "10月8日" },
+                { className: "高三1班", id: 41, name: "卞梓瑜", gender: "女", phone: "18852700583", address: "真州镇梓橦社区", highSchool: "江苏省仪征中学", gradYear: 2024, province: "上海市", city: "上海市", university: "华东政法大学", degree: "本科", major: "沪港交流涉外卓越法律人才实验班", expGradYear: 2028, birthday: "8月6日" },
+                { className: "高三1班", id: 42, name: "常为钰", gender: "女", phone: "17374757875", address: "西园路30号", highSchool: "江苏省仪征中学", gradYear: 2024, province: "上海市", city: "杨浦区", university: "上海财经大学", degree: "本科", major: "经济学（数量经济）", expGradYear: 2028, birthday: "9月2日" },
+                { className: "高三1班", id: 43, name: "吴书中", gender: "男", phone: "13952529208", address: "真州镇", highSchool: "江苏省仪征中学", gradYear: 2024, province: "江苏省", city: "扬州市", university: "扬州大学", degree: "本科", major: "中西医临床医学", expGradYear: 2029, birthday: "3月3日" },
+                { className: "高三1班", id: 44, name: "陆宇翔", gender: "男", phone: "15949093668", address: "月塘镇桃园村", highSchool: "江苏省仪征中学", gradYear: 2024, province: "江苏省", city: "南京市", university: "南京邮电大学", degree: "本科", major: "通信工程", expGradYear: 2028, birthday: "9月22日" },
+                { className: "高三1班", id: 45, name: "孙子豪", gender: "男", phone: "18852776092", address: "真州镇", highSchool: "江苏省仪征中学", gradYear: 2024, province: "江苏省", city: "南京市", university: "南京农业大学", degree: "本科", major: "计算机科学与技术", expGradYear: 2028, birthday: "6月9日" },
+                { className: "高三1班", id: 46, name: "俞玥", gender: "女", phone: "18112128883", address: "真州镇浦东北路", highSchool: "江苏省仪征中学", gradYear: 2024, province: "江苏省", city: "常州市", university: "常州大学", degree: "本科", major: "汉语言文学", expGradYear: 2028, birthday: "2月15日" }
+            ];
+
+            // 账户信息
+            const accounts = {
+                "钱新仪": "0623", "江承凌": "0328", "孙旺": "1026", "王瀚优": "0717", "肖佑予": "0714",
+                "詹新瑞": "0320", "陈剑飞": "1116", "张歌舒": "0403", "汪航宇": "1107", "马鑫": "0620",
+                "殷煦旸": "0916", "周锦鸿": "0331", "钱希源": "0505", "周轩": "1106", "钱鑫宇": "0115",
+                "缪言": "0103", "李徐政浩": "0119", "刘俊哲": "1126", "鸦瑞琪": "1212", "潘思语": "1009",
+                "王旭": "0322", "丁乐": "0617", "方嘉怡": "0119", "陈俊杰": "1026", "曾语轩": "0916",
+                "周璐": "0925", "华倘武": "0215", "李欣阳": "0727", "周姝": "0820", "吕林瀚": "0713",
+                "王博": "1210", "张驰": "0316", "杨乐妍": "1114", "傅致远": "1206", "陈高宇": "1020",
+                "王添奕": "0227", "李佳媛": "0902", "潘垒": "1008", "卞梓瑜": "0806", "常为钰": "0902",
+                "吴书中": "0303", "陆宇翔": "0922", "孙子豪": "0609", "俞玥": "0215",
+                "李峰":"0000", "仇丹青": "0000", "孔艳": "0000", "汪厚军": "0000", "蒋闯闯": "0000",
+                "熊国兴": "0000", "毛爱华": "0000", "杨娟": "0000", "邱勇": "0000", "王甫": "0000"
+            };
+
+            // 保存到localStorage
+            localStorage.setItem('studentData', JSON.stringify(students));
+            localStorage.setItem('loginAccounts', JSON.stringify(accounts));
+
+            document.getElementById('result').innerHTML = '数据重置成功！现在可以使用教师账号登录了。';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>游客访问 - 2024级高三（1）班相册与视频</title>
+    <style>
+        body {
+            font-family: "微软雅黑", Arial, sans-serif;
+            margin: 20px;
+            background-image: url('./images/OIP_4x.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.5);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.12);
+        }
+        h1 {
+            text-align: center;
+            color: #1d3557;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+        }
+        .school-logo {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .guest-info {
+            position: absolute;
+            top: 24px;
+            left: 24px;
+            background: rgba(255,255,255,0.96);
+            padding: 12px 18px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            font-size: 15px;
+            color: #1d3557;
+            z-index: 100;
+            min-width: 120px;
+        }
+        .guest-info .name {
+            font-weight: bold;
+            color: #28a745;
+            font-size: 1.1em;
+        }
+        .guest-info .type {
+            color: #666;
+            margin-top: 2px;
+        }
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .welcome-section h2 {
+            color: #1d3557;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+        .welcome-section p {
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+        .media-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        .media-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            padding: 40px 30px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .media-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+        }
+        .media-card .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        .media-card .title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        .media-card .description {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: normal;
+        }
+        .video-card {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+        }
+        .logout-section {
+            text-align: center;
+            margin-top: 40px;
+        }
+        .logout-btn {
+            background: linear-gradient(90deg, #dc3545 60%, #b21f2d 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 30px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            box-shadow: 0 2px 6px rgba(220,53,69,0.3);
+        }
+        .logout-btn:hover {
+            background: linear-gradient(90deg, #b21f2d 60%, #dc3545 100%);
+            transform: translateY(-2px) scale(1.03);
+        }
+        @media (max-width: 700px) {
+            .container {
+                padding: 6px 1vw;
+                max-width: 100vw;
+                border-radius: 0;
+                box-shadow: none;
+            }
+            h1 {
+                font-size: 1.1rem;
+                gap: 8px;
+                margin-bottom: 18px;
+            }
+            .school-logo {
+                width: 32px;
+                height: 32px;
+            }
+            .guest-info {
+                position: static;
+                margin-bottom: 8px;
+                padding: 8px 6px;
+                min-width: 0;
+                font-size: 13px;
+            }
+            .welcome-section {
+                padding: 20px 15px;
+                margin-bottom: 25px;
+            }
+            .welcome-section h2 {
+                font-size: 1.4rem;
+            }
+            .welcome-section p {
+                font-size: 1rem;
+            }
+            .media-buttons {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .media-card {
+                padding: 30px 20px;
+                font-size: 16px;
+            }
+            .media-card .icon {
+                font-size: 2.5rem;
+            }
+            .media-card .title {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <audio id="bgMusic" loop autoplay>
+        <source src="./music.mp3" type="audio/mpeg">
+    </audio>
+    
+    <div id="guestInfo" class="guest-info">
+        <div class="name">游客访问</div>
+        <div class="type">仅限相册和视频</div>
+    </div>
+    
+    <div class="container">
+        <h1>
+            <img src="./images/80a69d6ec3774e4faea32cc61b75e5c4.png" alt="校徽" class="school-logo">
+            2024级高三（1）班 相册与视频
+        </h1>
+        
+        <div class="welcome-section">
+            <h2>🎓 欢迎游客访问</h2>
+            <p>您可以浏览我们班级的珍贵回忆，包括精彩的相册和毕业纪念视频。<br>
+            这里记录了我们三年高中生活的美好时光。</p>
+        </div>
+        
+        <div class="media-buttons">
+            <button class="media-card" onclick="stopMusicAndOpenGallery()">
+                <span class="icon">📸</span>
+                <div class="title">班级相册</div>
+                <div class="description">浏览我们的珍贵照片回忆</div>
+            </button>
+            
+            <button class="media-card video-card" onclick="stopMusicAndPlayVideo()">
+                <span class="icon">🎬</span>
+                <div class="title">毕业视频</div>
+                <div class="description">观看我们的毕业纪念视频</div>
+            </button>
+        </div>
+        
+        <div class="logout-section">
+            <button class="logout-btn" onclick="logout()">退出游客模式</button>
+        </div>
+    </div>
+
+    <script>
+        // 检查登录状态
+        if (!localStorage.getItem('loggedIn') || localStorage.getItem('userType') !== 'guest') {
+            window.location.href = 'login.html';
+        }
+
+        // 页面加载完成后尝试播放音乐
+        window.addEventListener('load', function() {
+            const audio = document.getElementById('bgMusic');
+            audio.volume = 0.3;
+            audio.play().catch(function(error) {
+                console.log('自动播放被浏览器阻止，需要用户交互后播放');
+                // 添加点击事件监听器，用户首次点击后播放音乐
+                document.addEventListener('click', function() {
+                    audio.play().catch(e => console.log('音乐播放失败:', e));
+                }, { once: true });
+            });
+        });
+
+        // 页面跳转时关闭音乐
+        window.addEventListener('beforeunload', function() {
+            const audio = document.getElementById('bgMusic');
+            audio.pause();
+        });
+
+        function stopMusicAndOpenGallery() {
+            document.getElementById('bgMusic').pause();
+            openPhotoGallery();
+        }
+
+        function stopMusicAndPlayVideo() {
+            document.getElementById('bgMusic').pause();
+            playGraduationVideo();
+        }
+
+        function logout() {
+            localStorage.removeItem('loggedIn');
+            localStorage.removeItem('currentUser');
+            localStorage.removeItem('userType');
+            window.location.href = 'login.html';
+        }
+
+        // 打开相册页面
+        function openPhotoGallery() {
+            window.open('./gallery.html', '_blank');
+        }
+
+        // 播放毕业纪念视频
+        function playGraduationVideo() {
+            window.open('./video.html', '_blank');
+        }
+    </script>
+</body>
+</html>

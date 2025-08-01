@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教师个人中心 - 2024级高三（1）班学生信息查询系统</title>
+    <style>
+        body {
+            font-family: "微软雅黑", Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('./images/OIP_4x.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 20px;
+        }
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: #f0f0f0;
+            margin-right: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: #007cba;
+        }
+        .user-info h1 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+        .user-info p {
+            margin: 0;
+            color: #666;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        .section h2 {
+            color: #007cba;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .info-item {
+            margin-bottom: 15px;
+        }
+        .info-item label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        .info-item span {
+            color: #333;
+        }
+        .info-item input {
+            width: 80%;
+            padding: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            display: none;
+            font-size: 14px;
+        }
+        .edit-mode .info-item span {
+            display: none;
+        }
+        .edit-mode .info-item input {
+            display: block;
+        }
+        .button-group {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #007cba;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover {
+            background-color: #005a87;
+        }
+        button.secondary {
+            background-color: #6c757d;
+        }
+        button.secondary:hover {
+            background-color: #5a6268;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="avatar" id="userAvatar"></div>
+            <div class="user-info">
+                <h1 id="userName"></h1>
+                <p id="userRole"></p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>基本信息</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>职位</label>
+                    <span id="position"></span>
+                    <input type="text" id="position_edit" disabled>
+                </div>
+                <div class="info-item">
+                    <label>学科</label>
+                    <span id="subject"></span>
+                    <input type="text" id="subject_edit">
+                </div>
+                <div class="info-item">
+                    <label>性别</label>
+                    <span id="gender"></span>
+                    <input type="text" id="gender_edit">
+                </div>
+                <div class="info-item">
+                    <label>联系方式</label>
+                    <span id="phone"></span>
+                    <input type="text" id="phone_edit">
+                </div>
+                <div class="info-item">
+                    <label>地址</label>
+                    <span id="address"></span>
+                    <input type="text" id="address_edit">
+                </div>
+                <div class="info-item">
+                    <label>所在地</label>
+                    <span id="location"></span>
+                    <input type="text" id="location_edit">
+                </div>
+            </div>
+        </div>
+
+        <div class="button-group" id="normalButtons">
+            <button onclick="startEdit()" style="background-color: #28a745;">编辑信息</button>
+            <button onclick="changePassword()">修改密码</button>
+            <button onclick="window.location.href='index.html'">返回主页</button>
+            <button class="secondary" onclick="logout()">退出登录</button>
+        </div>
+        
+        <div class="button-group" id="editButtons" style="display: none;">
+            <button onclick="saveChanges()" style="background-color: #28a745;">保存更改</button>
+            <button class="secondary" onclick="cancelEdit()">取消</button>
+        </div>
+    </div>
+
+    <script>
+        // 检查登录状态（优先 localStorage，其次 sessionStorage）
+        let loggedIn = localStorage.getItem('loggedIn') || sessionStorage.getItem('loggedIn');
+        if (!loggedIn) {
+            window.location.href = 'login.html';
+        }
+
+        // 获取当前用户（优先 localStorage，其次 sessionStorage）
+        const currentUser = localStorage.getItem('currentUser') || sessionStorage.getItem('currentUser');
+        
+        // 获取学生数据
+        // 直接使用index.html中的students数组
+        let savedStudents = [
+            // 班主任
+            { className: "班主任", id: "班主任", name: "李峰", gender: "男", phone: "***********", address: "***", highSchool: "***", gradYear: "***", province: "江苏省", city: "仪征市", university: "班主任", degree: "***", major: "班主任", expGradYear: "***", birthday: "***" },
+            { className: "班主任", id: "化学", name: "蒋闯闯", gender: "女", phone: "***********", address: "***", highSchool: "***", gradYear: "***", province: "江苏省", city: "仪征市", university: "班主任", degree: "***", major: "化学", expGradYear: "***", birthday: "***" },
+            // 教师
+            { className: "教师", id: "语文", name: "仇丹青", gender: "女", phone: "***********", address: "***", highSchool: "***", gradYear: "***", province: "江苏省", city: "仪征市", university: "教师", degree: "***", major: "语文", expGradYear: "***", birthday: "***" },
+            { className: "教师", id: "英语", name: "孔艳", gender: "女", phone: "***********", address: "***", highSchool: "***", gradYear: "***", province: "江苏省", city: "仪征市", university: "教师", degree: "***", major: "英语", expGradYear: "***", birthday: "***" },
+            { className: "教师", id: "物理", name: "汪厚军", gender: "男", phone: "***********", address: "***", highSchool: "***", gradYear: "***", province: "江苏省", city: "仪征市", university: "教师", degree: "***", major: "物理", expGradYear: "***", birthday: "***" },
+            { className: "教师", id: "化学", name: "熊国新", gender: "男", phone: "***********", address: "***", highSchool: "***", gradYear: "***", province: "江苏省", city: "仪征市", university: "教师", degree: "***", major: "化学", expGradYear: "***", birthday: "***" },
+            { className: "教师", id: "生物", name: "毛爱华", gender: "女", phone: "***********", address: "***", highSchool: "***", gradYear: "***", province: "江苏省", city: "仪征市", university: "教师", degree: "***", major: "生物", expGradYear: "***", birthday: "***" },
+            { className: "教师", id: "数学", name: "杨娟", gender: "女", phone: "***********", address: "***", highSchool: "***", gradYear: "***", province: "江苏省", city: "仪征市", university: "教师", degree: "***", major: "数学", expGradYear: "***", birthday: "***" },
+            { className: "教师", id: "物理", name: "邱勇", gender: "男", phone: "***********", address: "***", highSchool: "***", gradYear: "***", province: "江苏省", city: "仪征市", university: "教师", degree: "***", major: "物理", expGradYear: "***", birthday: "***" },
+            { className: "教师", id: "体育", name: "王甫", gender: "男", phone: "***********", address: "***", highSchool: "***", gradYear: "***", province: "江苏省", city: "仪征市", university: "教师", degree: "***", major: "体育", expGradYear: "***", birthday: "***" }
+        ];
+        
+        // 将数据保存到localStorage
+        localStorage.setItem('studentData', JSON.stringify(savedStudents));
+        
+        // 查找用户信息
+        const userInfo = savedStudents.find(student => student.name === currentUser);
+
+        // 如果找到用户信息，填充页面
+        if (userInfo) {
+            // 检查是否为教师
+            if (userInfo.className !== '教师' && userInfo.className !== '班主任') {
+                window.location.href = 'profile.html';
+            }
+            
+            // 设置头像
+            const avatar = document.getElementById('userAvatar');
+            avatar.textContent = userInfo.name.charAt(0);
+            
+            // 设置用户名和角色
+            document.getElementById('userName').textContent = userInfo.name;
+            document.getElementById('userRole').textContent = userInfo.className;
+            
+            // 设置基本信息
+            document.getElementById('position').textContent = userInfo.className;
+            document.getElementById('position_edit').value = userInfo.className;
+            
+            document.getElementById('subject').textContent = userInfo.id;
+            document.getElementById('subject_edit').value = userInfo.id;
+            
+            document.getElementById('gender').textContent = userInfo.gender;
+            document.getElementById('gender_edit').value = userInfo.gender;
+            
+            document.getElementById('phone').textContent = userInfo.phone;
+            document.getElementById('phone_edit').value = userInfo.phone;
+            
+            document.getElementById('address').textContent = userInfo.address;
+            document.getElementById('address_edit').value = userInfo.address;
+            
+            document.getElementById('location').textContent = `${userInfo.province}${userInfo.city}`;
+            document.getElementById('location_edit').value = `${userInfo.province}${userInfo.city}`;
+        } else {
+            alert('未找到用户信息，请重新登录');
+            window.location.href = 'login.html';
+        }
+        
+        // 开始编辑模式
+        function startEdit() {
+            document.querySelector('.container').classList.add('edit-mode');
+            document.getElementById('normalButtons').style.display = 'none';
+            document.getElementById('editButtons').style.display = 'flex';
+        }
+        
+        // 取消编辑
+        function cancelEdit() {
+            document.querySelector('.container').classList.remove('edit-mode');
+            document.getElementById('normalButtons').style.display = 'flex';
+            document.getElementById('editButtons').style.display = 'none';
+        }
+        
+        // 保存更改
+        function saveChanges() {
+            // 获取所有编辑后的值
+            const updatedInfo = {
+                className: userInfo.className,
+                id: document.getElementById('subject_edit').value,
+                name: userInfo.name, // 名字不允许修改
+                gender: document.getElementById('gender_edit').value,
+                phone: document.getElementById('phone_edit').value,
+                address: document.getElementById('address_edit').value,
+                province: userInfo.province,
+                city: userInfo.city,
+                university: userInfo.university,
+                highSchool: userInfo.highSchool,
+                gradYear: userInfo.gradYear,
+                degree: userInfo.degree,
+                major: userInfo.major,
+                expGradYear: userInfo.expGradYear,
+                birthday: userInfo.birthday
+            };
+            
+            // 从localStorage获取最新的学生数据
+            const latestStudentData = JSON.parse(localStorage.getItem('studentData')) || savedStudents;
+            
+            // 更新存储的学生数据
+            const userIndex = latestStudentData.findIndex(student => student.name === currentUser);
+            if (userIndex !== -1) {
+                // 合并原有数据和更新的数据
+                latestStudentData[userIndex] = { ...latestStudentData[userIndex], ...updatedInfo };
+                localStorage.setItem('studentData', JSON.stringify(latestStudentData));
+                
+                // 更新本地变量
+                savedStudents = latestStudentData;
+                
+                // 更新页面显示
+                document.getElementById('subject').textContent = updatedInfo.id;
+                document.getElementById('gender').textContent = updatedInfo.gender;
+                document.getElementById('phone').textContent = updatedInfo.phone;
+                document.getElementById('address').textContent = updatedInfo.address;
+                
+                alert('信息更新成功！');
+            } else {
+                alert('更新失败，请重新登录');
+            }
+            
+            // 退出编辑模式
+            cancelEdit();
+        }
+
+        // 修改密码
+        function changePassword() {
+            const newPassword = prompt('请输入新密码:');
+            if (newPassword) {
+                // 获取存储的账户信息
+                let accounts = JSON.parse(localStorage.getItem('loginAccounts')) || {
+                    "钱新仪": "0623", "江承凌": "0328", "孙旺": "1026", "王瀚优": "0717", "肖佑予": "0714",
+                    "詹新瑞": "0320", "陈剑飞": "1116", "张歌舒": "0403", "汪航宇": "1107", "马鑫": "0620",
+                    "殷煦旸": "0916", "周锦鸿": "0331", "钱希源": "0505", "周轩": "1106", "钱鑫宇": "0115",
+                    "缪言": "0103", "李徐政浩": "0119", "刘俊哲": "1126", "鸦瑞琪": "1212", "潘思语": "1009",
+                    "王旭": "0322", "丁乐": "0617", "方嘉怡": "0119", "陈俊杰": "1026", "曾语轩": "0916",
+                    "周璐": "0925", "华倘武": "0215", "李欣阳": "0727", "周姝": "0820", "吕林瀚": "0713",
+                    "王博": "1210", "张驰": "0316", "杨乐妍": "1114", "傅致远": "1206", "陈高宇": "1020",
+                    "王添奕": "0227", "李佳媛": "0902", "潘垒": "1008", "卞梓瑜": "0806", "常为钰": "0902",
+                    "吴书中": "0303", "陆宇翔": "0922", "孙子豪": "0609", "俞玥": "0215",
+                    "李峰":"0000", "仇丹青": "0000", "孔艳": "0000", "汪厚军": "0000", "蒋闯闯": "0000",
+                    "熊国兴": "0000", "毛爱华": "0000", "杨娟": "0000", "邱勇": "0000", "王甫": "0000"
+                };
+                
+                // 修改密码
+                accounts[currentUser] = newPassword;
+                
+                // 保存到localStorage
+                localStorage.setItem('loginAccounts', JSON.stringify(accounts));
+                
+                alert('密码修改成功！');
+            }
+        }
+
+        // 退出登录
+        function logout() {
+            console.log('用户退出登录');
+            // 清除所有登录相关数据
+            localStorage.removeItem('loggedIn');
+            sessionStorage.removeItem('loggedIn');
+            localStorage.removeItem('currentUser');
+            sessionStorage.removeItem('currentUser');
+            localStorage.removeItem('userType');
+            sessionStorage.removeItem('userType');
+            localStorage.removeItem('loginTimestamp');
+            sessionStorage.removeItem('loginTimestamp');
+            
+            // 重定向到登录页面
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

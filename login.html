@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - 2024级高三（1）班学生信息查询系统</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #007cba;
+            --primary-dark: #005a87;
+            --secondary: #28a745;
+            --secondary-dark: #218838;
+            --accent: #ff6b6b;
+            --text: #333;
+            --text-light: #666;
+            --bg: #f8f9fa;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: "微软雅黑", "Segoe UI", Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('./images/OIP_4x.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text);
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            z-index: -1;
+        }
+        
+        .login-container {
+            background-color: var(--card-bg);
+            padding: 40px 35px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin: 20px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .login-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #007cba, #28a745, #ff6b6b);
+        }
+        
+        .school-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .school-logo {
+            width: 90px;
+            height: 90px;
+            margin-bottom: 15px;
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+            padding: 8px;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .school-title {
+            color: var(--text);
+            margin-bottom: 5px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .school-subtitle {
+            color: var(--primary);
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+            position: relative;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 15px;
+            padding-left: 5px;
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        input[type="text"], 
+        input[type="password"] {
+            width: 100%;
+            padding: 14px 14px 14px 45px;
+            border: 2px solid #e1e5eb;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+            color: var(--text);
+        }
+        
+        input[type="text"]:focus, 
+        input[type="password"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 124, 186, 0.2);
+            outline: none;
+            background: white;
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 18px;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 14px;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 124, 186, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+            margin-top: 12px;
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--secondary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+        }
+        
+        .error-message {
+            color: #d32f2f;
+            margin-top: 12px;
+            font-size: 14px;
+            text-align: center;
+            background: #ffebee;
+            padding: 10px 15px;
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .hint {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-top: 25px;
+            line-height: 1.6;
+            background: #f1f8ff;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .hint strong {
+            color: var(--primary);
+        }
+        
+        .footer {
+            margin-top: 30px;
+            color: var(--text-light);
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .version {
+            background: #e9f7ff;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        
+        /* 弹窗样式 */
+        #contributionModal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(3px);
+            animation: fadeIn 0.4s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background: #fff;
+            padding: 35px 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            text-align: center;
+            max-width: 380px;
+            width: 90%;
+            position: relative;
+            animation: scaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        @keyframes scaleIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 22px;
+            color: #94a3b8;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        
+        .modal-close:hover {
+            color: var(--accent);
+        }
+        
+        .modal-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .modal-icon {
+            font-size: 48px;
+            color: #ffc107;
+            margin-bottom: 20px;
+        }
+        
+        .modal-message {
+            font-size: 17px;
+            margin-bottom: 28px;
+            color: var(--text);
+            line-height: 1.5;
+        }
+        
+        .modal-message strong {
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        .modal-button {
+            padding: 12px 40px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .modal-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 124, 186, 0.3);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 500px) {
+            .login-container {
+                padding: 30px 25px;
+                margin: 15px;
+            }
+            
+            .school-logo {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .school-title {
+                font-size: 22px;
+            }
+            
+            .school-subtitle {
+                font-size: 15px;
+            }
+            
+            .footer {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+        
+        /* 动画效果 */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .floating {
+            animation: float 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- 鸣谢弹窗 -->
+    <div id="contributionModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="hideContributionModal()">&times;</button>
+            <div class="modal-icon">
+                <i class="fas fa-star"></i>
+            </div>
+            <div class="modal-title">特别鸣谢</div>
+            <div class="modal-message">v1.1.0</div>
+            <div class="modal-message">感谢<strong>肖佑予</strong>同学提供的原始数据！</div>
+            <div class="modal-message">v2.1.0</div>
+            <div class="modal-message">感谢<strong>钱新仪</strong>同学对网站更新做出的贡献！</div>
+            <div class="modal-message">v3.0.0</div>
+            <div class="modal-message">感谢<strong>李峰</strong>老师细致入微的记录！</div>
+            <div class="modal-message">感谢<strong>俞玥</strong>同学对本网更新站做出的贡献！</div>
+            <button class="modal-button" onclick="hideContributionModal()">确定</button>
+        </div>
+    </div>
+
+    <div class="login-container">
+        <div class="school-header">
+            <img src="./images/80a69d6ec3774e4faea32cc61b75e5c4.png" alt="校徽" class="school-logo floating">
+            <h1 class="school-title">2024级高三（1）班</h1>
+            <div class="school-subtitle">学生信息查询系统</div>
+        </div>
+        
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">用户名</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-user input-icon"></i>
+                    <input type="text" id="username" name="username" required placeholder="请输入您的姓名">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">密码</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input type="password" id="password" name="password" required placeholder="请输入您的密码">
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-sign-in-alt"></i> 登录系统
+            </button>
+            
+            <button type="button" class="btn btn-secondary" onclick="guestLogin()">
+                <i class="fas fa-user-friends"></i> 游客登录
+            </button>
+            
+            <div id="errorMessage" class="error-message"></div>
+        </form>
+        
+        <div class="hint">
+            <strong>登录提示：</strong><br>
+            初始用户名为您的姓名，初始密码为生日的月日四位数（如：6月23日 → 0623）<br>
+            教师密码为<strong>0000</strong>，登录后可以访问个人中心查看详细信息
+        </div>
+        
+        <div class="footer">
+            <div>© 2024 高三(1)班信息中心</div>
+            <div class="version">v3.0.0</div>
+        </div>
+    </div>
+
+    <script>
+        // 账户信息
+        const loginAccounts = {
+            "钱新仪": "0623",
+            "江承凌": "0328",
+            "孙旺": "1026",
+            "王瀚优": "0717",
+            "肖佑予": "0714",
+            "詹新瑞": "0320",
+            "陈剑飞": "1116",
+            "张歌舒": "0403",
+            "汪航宇": "1107",
+            "马鑫": "0620",
+            "殷煦旸": "0916",
+            "周锦鸿": "0331",
+            "钱希源": "0505",
+            "周轩": "1106",
+            "钱鑫宇": "0115",
+            "缪言": "0103",
+            "李徐政浩": "0119",
+            "刘俊哲": "1126",
+            "鸦瑞琪": "1212",
+            "潘思语": "1009",
+            "王旭": "0322",
+            "丁乐": "0617",
+            "方嘉怡": "0119",
+            "陈俊杰": "1026",
+            "曾语轩": "0916",
+            "周璐": "0925",
+            "华倘武": "0215",
+            "李欣阳": "0727",
+            "周姝": "0820",
+            "吕林瀚": "0713",
+            "王博": "1210",
+            "张驰": "0316",
+            "杨乐妍": "1114",
+            "傅致远": "1206",
+            "陈高宇": "1020",
+            "王添奕": "0227",
+            "李佳媛": "0902",
+            "潘垒": "1008",
+            "卞梓瑜": "0806",
+            "常为钰": "0902",
+            "吴书中": "0303",
+            "陆宇翔": "0922",
+            "孙子豪": "0609",
+            "俞玥": "0215",
+            "李峰":"0000",
+            "仇丹青": "0000",
+            "孔艳": "0000",
+            "汪厚军": "0000",
+            "蒋闯闯": "0000",
+            "熊国新": "0000",
+            "毛爱华": "0000",
+            "杨娟": "0000",
+            "邱勇": "0000",
+            "王甫": "0000"
+        };
+
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 显示鸣谢弹窗
+            document.getElementById('contributionModal').style.display = 'flex';
+            
+            // 绑定登录表单提交事件
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+        });
+
+        // 处理登录
+        function handleLogin(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const errorDiv = document.getElementById('errorMessage');
+
+            // 重置错误消息
+            errorDiv.style.display = 'none';
+            errorDiv.textContent = '';
+
+            // 验证输入
+            if (!username || !password) {
+                showError('请输入用户名和密码');
+                return;
+            }
+
+            // 获取账户数据
+            const accounts = JSON.parse(localStorage.getItem('loginAccounts')) || loginAccounts;
+
+            // 检查账户是否存在
+            if (!accounts.hasOwnProperty(username)) {
+                showError('该用户名不存在');
+                return;
+            }
+
+            // 验证密码
+            if (accounts[username] !== password) {
+                showError('密码不正确，请重试');
+                return;
+            }
+
+            // 登录成功
+            try {
+                localStorage.setItem('loggedIn', 'true');
+                localStorage.setItem('currentUser', username);
+
+                // 设置用户类型
+                const teachers = ['仇丹青', '孔艳', '汪厚军', '熊国新', '毛爱华', '杨娟', '邱勇', '王甫'];
+                const headteachers = ['李峰', '蒋闯闯'];
+
+                let userType = 'user';
+                if (headteachers.includes(username)) {
+                    userType = 'headteacher';
+                } else if (teachers.includes(username)) {
+                    userType = 'teacher';
+                }
+                localStorage.setItem('userType', userType);
+
+                // 添加时间戳
+                localStorage.setItem('loginTimestamp', Date.now());
+
+                // 跳转到主页
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 300);
+            } catch (e) {
+                showError('无法保存登录状态，请检查浏览器设置');
+                console.error('保存登录状态失败:', e);
+            }
+        }
+
+        // 显示错误消息
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            
+            // 添加抖动动画
+            errorDiv.animate([
+                { transform: 'translateX(0)' },
+                { transform: 'translateX(-10px)' },
+                { transform: 'translateX(10px)' },
+                { transform: 'translateX(0)' }
+            ], {
+                duration: 300,
+                iterations: 2
+            });
+        }
+
+        // 游客登录
+        function guestLogin() {
+            try {
+                localStorage.setItem('loggedIn', 'true');
+                localStorage.setItem('currentUser', 'guest');
+                localStorage.setItem('userType', 'guest');
+                window.location.href = 'guest_index.html';
+            } catch (error) {
+                showError('游客登录失败: ' + error.message);
+                console.error('游客登录失败:', error);
+            }
+        }
+
+        // 隐藏鸣谢弹窗
+        function hideContributionModal() {
+            document.getElementById('contributionModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
